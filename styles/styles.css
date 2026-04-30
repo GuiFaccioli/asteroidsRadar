@@ -1,0 +1,7 @@
+.cards {
+  display: flex;
+  flex-wrap: wrap; /* quebra para a linha de baixo quando necessário */
+  /*justify-content: center; centraliza os cards */
+  gap: 20px; /* espaço entre os cgit rds */
+  padding: 20px;
+}
