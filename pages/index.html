@@ -1,34 +1,70 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <title>Asteroid Radar</title>
+    <link rel="stylesheet" href="../styles/styles.css" />
   </head>
   <body>
     <div id="header">
-      <h1>X</h1>
+      <div class="missionBadge">NASA NEO FEED</div>
+      <h1>Asteroid Radar</h1>
+      <p>Monitoramento visual de objetos proximos da Terra</p>
+      <nav class="socialLinks" aria-label="Links do desenvolvedor">
+        <a href="https://github.com/GuiFaccioli" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49v-1.9c-2.78.62-3.37-1.21-3.37-1.21-.46-1.2-1.12-1.52-1.12-1.52-.91-.64.07-.63.07-.63 1.01.07 1.54 1.06 1.54 1.06.9 1.58 2.36 1.12 2.94.86.09-.67.35-1.12.64-1.38-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.72 0 0 .84-.28 2.75 1.05A9.33 9.33 0 0 1 12 6.96c.85 0 1.7.12 2.5.34 1.9-1.33 2.74-1.05 2.74-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9v2.83c0 .27.18.59.69.49A10.22 10.22 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z" />
+          </svg>
+        </a>
+        <a href="https://www.linkedin.com/in/guilherme-faccioli-b8a46611a/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6.94 8.98H3.75V20h3.19V8.98ZM5.35 4A1.85 1.85 0 1 0 5.34 7.7 1.85 1.85 0 0 0 5.35 4Zm15.4 9.72c0-2.96-1.58-4.34-3.69-4.34-1.7 0-2.46.94-2.88 1.6v-1.37h-3.18c.04.9 0 10.39 0 10.39h3.18v-5.8c0-.31.02-.62.11-.84.23-.62.76-1.26 1.64-1.26 1.16 0 1.62.95 1.62 2.35V20h3.19v-6.28Z" />
+          </svg>
+        </a>
+      </nav>
     </div>
 
-    <label for="dataInicial">Data inicial:</label>
-    <input type="date" id="dataInicial" />
+    <section class="painelFiltros" aria-label="Filtros de asteroides">
+      <label for="filtroNome">
+        Pesquisar
+        <input type="search" id="filtroNome" placeholder="Nome ou codigo do asteroide" />
+      </label>
 
-    <label for="dataFinal">Data final:</label>
-    <input type="date" id="dataFinal" />
+      <label for="filtroRisco">
+        Risco
+        <select id="filtroRisco">
+          <option value="todos">Todos</option>
+          <option value="perigosos">Perigosos</option>
+          <option value="seguros">Nao perigosos</option>
+        </select>
+      </label>
 
-    <button id="buscarBtn">Buscar asteroides</button>
+      <label for="filtroTamanho">
+        Tamanho
+        <select id="filtroTamanho">
+          <option value="todos">Todos os tamanhos</option>
+          <option value="pequeno">Pequenos</option>
+          <option value="medio">Medios</option>
+          <option value="grande">Grandes</option>
+        </select>
+      </label>
+    </section>
 
-    <div id="resultado"></div>
-
-    <div class="cards" id="cards">
-      <p>Asteroides perto da Terra:</p>
+    <div class="summaryCard" id="cards">
+      <p>Asteroides proximos detectados:</p>
       <p id="quantidadePerto"></p>
+      <p class="periodoDados" id="periodoDados"></p>
+      <button id="carregarMaisBtn" class="carregarMaisBtn" type="button">Carregar mais asteroides</button>
     </div>
+
+    <div id="resultado" class="containerCards"></div>
 
     <div id="footer">
-      <h1>X</h1>
+      <div class="footerSignal"></div>
+      <p>Asteroid Radar - Dados publicos NASA / Near Earth Object Web Service</p>
     </div>
 
-    <script src="/scripts/scripts.js"></script>
+    <script src="../scripts/scripts.js"></script>
   </body>
 </html>
